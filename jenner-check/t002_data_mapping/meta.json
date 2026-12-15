@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_data_mapping",
+  "source_file": "data_mapping.sas",
+  "source_blob_sha": "736c56aeeea7a9b6e51977cdeb041fa523e6cb93",
+  "source_commit": "386f44100da6fa88da8efbfc2db8bcb9b7359dec",
+  "notes": "Same sample load as t001, followed by the sales_data_mapped DATA step from data_mapping.sas unchanged."
+}

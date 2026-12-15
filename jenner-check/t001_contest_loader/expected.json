@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-15T10:37:28.463527Z",
+  "_captured_run_id": "r_3347a288f95a4b13860cd1548521cd20",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set SOA_DATA.SALES_DATA has 14 observations and 23 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

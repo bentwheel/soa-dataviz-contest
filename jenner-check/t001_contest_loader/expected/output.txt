@@ -1,0 +1,59 @@
+                                                   The Jenner System              10:37 Tuesday, December 15, 2026     1
+
+
+                                                                              quoted_    quoted_
+          Obs     id    age    gender    smoker    loc          quoted_ben      term       prem      quote_dt
+
+            1      1     38      F         NS      South          $100,000       10       $10.80    01MAR2020
+            2      2     25      F         NS      South          $500,000       10       $14.40    01MAR2020
+            3      3     36      M         S       South          $250,000       10       $30.38    01MAR2020
+            4      4     25      F         NS      South          $500,000       10       $14.40    01MAR2020
+            5      5     30      F         NS      South          $250,000       10       $11.25    01MAR2020
+            6      6     47      F         NS      South          $500,000       10       $36.90    01MAR2020
+            7      7     32      M         NS      West           $500,000       10       $23.85    01MAR2020
+            8      8     28      M         NS      Northeast    $1,000,000       10       $42.30    01MAR2020
+            9      9     40      F         NS      Midwest        $450,000       10       $22.82    01MAR2020
+           10     12     30      M         NS      West           $500,000       10       $23.85    01MAR2020
+           11     19     38      M         NS      South          $100,000       10       $11.43    01MAR2020
+           12     44     34      F         NS      South          $100,000       10        $9.99    01MAR2020
+           13     81     45      M         NS      West           $500,000       10       $46.35    02MAR2020
+           14    101     32      M         NS      South          $250,000       10       $15.30    02MAR2020
+
+                    app_
+                 received_                                 accel_                                       pct_
+          Obs        dt       height    weight     bmi       dec     uw_dec       uw                 loading
+
+            1    01MAR2020      64        136     23.30      TRUE    Standard                            0%
+            2    01MAR2020      65        151     25.10     FALSE    Standard     Chester Minit          0%
+            3    02MAR2020      71        209     29.10     FALSE    Rated        Jack Pott             50%
+            4    05MAR2020      62        142      0.26     FALSE    Standard     Kay Oss                0%
+            5            .       0          0      0.00         .                                        0%
+            6    06MAR2020      66        157     25.30     FALSE    Standard     Crystal Ball           0%
+            7    02MAR2020      70        277     39.70     FALSE    Rated        Crystal Ball         100%
+            8    04MAR2020      66        128     20.70     FALSE    Standard     Crystal Ball           0%
+            9    05MAR2020      61        141     26.60     FALSE    Rated        Crystal Ball          25%
+           10    05MAR2020      64        368     63.20     FALSE    Withdrawn    Crystal Ball           0%
+           11    01MAR2020      70        173     24.80     FALSE    Withdrawn    Arty Fischel           0%
+           12    01MAR2020      66        154     24.90     FALSE    Declined     Shirley U.Care         0%
+           13    07MAR2020      68        160     24.30     FALSE    Declined     Shirley U.Care         0%
+           14    04MAR2020      65        146     24.30     FALSE    Declined     Shirley U.Care         0%
+
+                      per_
+                    mille_                 purchase_     purchase_    purchase_
+          Obs      loading    uw_dec_dt        dt              ben       prem      campaign
+
+            1           $0    01MAR2020    01MAR2020      $100,000      $10.80     Paper Jam
+            2           $0    03MAR2020    03APR2020      $500,000      $14.40     Comission Impossible
+            3           $0    20MAR2020            .            $0       $0.00     Paper Jam
+            4           $0    08MAR2020    12MAR2020      $500,000      $14.40     Comission Impossible
+            5           $0            .            .            $0       $0.00     Creepy Callers
+            6           $0    07MAR2020            .            $0       $0.00     Comission Impossible
+            7           $0    04MAR2020    07MAR2020      $500,000      $42.30     Paper Jam
+            8           $0    06MAR2020            .            $0       $0.00     Paper Jam
+            9           $0    06MAR2020    07MAR2020      $250,000      $17.49     Creepy Callers
+           10           $0            .            .            $0       $0.00     Creepy Callers
+           11           $0            .            .            $0       $0.00     Paper Jam
+           12           $0    06MAR2020            .            $0       $0.00     Paper Jam
+           13           $0    14MAR2020            .            $0       $0.00     Comission Impossible
+           14           $0    07MAR2020            .            $0       $0.00     Paper Jam
+
