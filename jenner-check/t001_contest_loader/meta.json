@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_contest_loader",
+  "source_file": "contest_loader.sas",
+  "source_blob_sha": "790b8cafd92abba3aaec97fed0898e5eded39513",
+  "source_commit": "386f44100da6fa88da8efbfc2db8bcb9b7359dec",
+  "notes": "PROC FORMAT invalid/value formats and the sales_data DATA step (attrib, dsd infile, dollar/mmddyy informats) run on 14 rows copied from the mockup sales CSV as inline datalines instead of the zip download; libname pointed at the working directory."
+}

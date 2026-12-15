@@ -1,0 +1,245 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Excerpt of contest_loader.sas: the SOA sales-data parse. The zip download is replaced by
+5             inline rows copied from soa_data/Data Visualization - Mockup Sales Data.csv. */
+6          libname soa_data "." ;
+NOTE: Libref SOA_DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_453a1c13eab04e54bb057dd5231b1a24
+7
+8          /* Parse boolean values in CSV files */
+9          proc format;
+10         	invalue booln(upcase just)
+11         		'TRUE'=1
+12         		'FALSE'=0
+13         		other=.
+14         	;
+15         	value boolc
+16         		1='TRUE'
+17         		0='FALSE'
+18         	;
+19         	invalue $purchasefix(just)
+20         		'$-'='$0'
+21         		other=_same_
+22         	;
+23         run;
+NOTE: Informat BOOLN has been output.
+NOTE: Format BOOLC has been output.
+NOTE: Informat $PURCHASEFIX has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25         /* Read data from downloaded zipped CSV files into SAS datasets */
+26         data soa_data.sales_data;
+27         	attrib
+28         		id
+29         			label="ID"
+30         		age
+31         			label="Age"
+32         		gender
+33         			label="Gender"
+34         			length=$1
+35         		smoker
+36         			label="Smoker"
+37         			length=$2
+38         		loc
+39         			label="Location"
+40         			length=$20
+41         		quoted_ben
+42         			label="Quoted Benefit"
+43         			informat=dollar10.
+44         			format=dollar10.
+45         		quoted_term
+46         			label="Quoted Term"
+47         		quoted_prem
+48         			label="Quoted Premium"
+49         			informat=dollar7.2
+50         			format=dollar7.2
+51         		quote_dt
+52         			label="Date of Quote"
+53         			informat=mmddyy10.
+54         			format=date9.
+55         		app_received_dt
+56         			label="Date Application Received"
+57         			informat=mmddyy10.
+58         			format=date9.
+59         		height
+60         			label="Height (inches)"
+61         		weight
+62         			label="Weight (lbs)"
+63         		bmi
+64         			label="BMI"
+65         			informat=4.2
+66         		accel_dec
+67         			label="Accelerated Decision"
+68         			informat=booln.
+69         			format=boolc.
+70         		uw_dec
+71         			label="UW Decision"
+72         			length=$20
+73         		uw
+74         			label="Underwriter"
+75         			length=$30
+76         		pct_loading
+77         			label="Percent Loading"
+78         			format=percent8.
+79         		per_mille_loading
+80         			label="Per Mille Loading"
+81         			format=dollar9.
+82         		uw_dec_dt
+83         			label="Date of UW Decision"
+84         			format=date9.
+85         			informat=mmddyy10.
+86         		purchase_dt
+87         			label="Date of Purchase"
+88         			format=date9.
+89         			informat=mmddyy10.
+90         		_purchase_ben
+91         			length=$20
+92         			informat=$purchasefix.
+93         		_purchase_prem
+94         			length=$20
+95         			informat=$purchasefix.
+96         		purchase_ben
+97         			label="Purchase Benefit"
+98         			informat=dollar10.
+99         			format=dollar10.
+100        		purchase_prem
+101        			label="Purchase Premium"
+102        			informat=dollar7.2
+103        			format=dollar7.2
+104        		campaign
+105        			label="Campaign"
+106        			length=$30
+107        		;
+108        	infile
+109        		datalines
+110        		firstobs=2
+111        		dsd
+112        		dlm=','
+113        	;
+114        	input
+115        		id
+116        		age
+117        		gender $
+118        		smoker $
+119        		loc $
+120        		quoted_ben
+121        		quoted_term
+122        		quoted_prem
+123        		quote_dt
+124        		app_received_dt
+125        		height
+126        		weight
+127        		bmi
+128        		accel_dec
+129        		uw_dec $
+130        		uw $
+131        		_pct_loading
+132        		per_mille_loading
+133        		uw_dec_dt
+134        		purchase_dt
+135        		_purchase_ben $
+136        		_purchase_prem $
+137        		campaign $
+138        	;
+139
+140        	if _pct_loading ne . then pct_loading = _pct_loading/100;
+141        		else pct_loading = .;
+142        	if ~missing(_purchase_prem) then purchase_prem = input(_purchase_prem, dollar7.2);
+143        		else purchase_prem = .;
+144        	if ~missing(_purchase_ben) then purchase_ben = input(_purchase_ben, dollar10.);
+145        	drop _pct_loading _purchase_prem _purchase_ben;
+146        datalines;
+162        ;
+163        run;
+
+NOTE: The data set SOA_DATA.SALES_DATA has 14 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164
+165        /* Manipulate the data */
+166        data sales_data_mapped;
+167        	set soa_data.sales_data;
+168        	attrib
+169        		not_taken
+170        			length=3
+171        			label='UW quote not purchased'
+172        			format=boolc.
+173        		dtq_or_withdrawn
+174        			length=3
+175        			label='UW declined to quote'
+176        			format=boolc.
+177        		no_app_submitted
+178        			length=3
+179        			label='Application not submitted'
+180        			format=boolc.
+181        		speed_to_app
+182        			label='Days between Quote and App Received Dates'
+183        			format=best3.
+184        		speed_to_uw_dec
+185        			label='Days between Quote and UW Decision Dates'
+186        			format=best3.
+187        		speed_to_purchase
+188        			label='Days between Quote and Purchase Dates'
+189        			format=best3.
+190        		purchase_quoted_ben_diff
+191        			label='Difference between App. and Purchase Ben. Amt.'
+192        			format=dollar10.
+193        		purchase_quoted_prem_diff
+194        			label='Difference between App. and Purchase Prem.'
+195        			format=dollar7.2
+196        	;
+197        	if ~missing(quote_dt) and missing(app_received_dt) then no_app_submitted=1;
+198        	else do;
+199        		no_app_submitted=0;
+200        		speed_to_app = app_received_dt - quote_dt;
+201        	end;
+202        	if ~no_app_submitted and (upcase(uw_dec)='DECLINED' or upcase(uw_dec)='WITHDRAWN') then dtq_or_withdrawn=1;
+203        	else do;
+204        		dtq_or_withdrawn=0;
+205        		speed_to_uw_dec = uw_dec_dt - quote_dt;
+206        	end;
+207        	if ~dtq_or_withdrawn and missing(purchase_dt) then not_taken=1;
+208        	else do;
+209        		not_taken=0;
+210        		speed_to_purchase = purchase_dt - quote_dt;
+211        	end;
+212        	if upcase(uw_dec)='RATED' and ~not_taken then do;
+213        			purchase_quoted_ben_diff = purchase_ben - quoted_ben;
+214        			purchase_quoted_prem_diff = purchase_prem - quoted_prem;
+215        	end;
+216        	else do;
+217        			purchase_quoted_ben_diff=0;
+218        			purchase_quoted_prem_diff=0;
+219        	end;
+220        run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 205:31   5 at 210:35
+
+NOTE: There were 14 observations read from the data set SOA_DATA.SALES_DATA.
+NOTE: The data set WORK.SALES_DATA_MAPPED has 14 observations and 31 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+221
+222        proc print data=sales_data_mapped;
+223        run;
+
+NOTE: There were 14 observations read from the data set WORK.SALES_DATA_MAPPED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
